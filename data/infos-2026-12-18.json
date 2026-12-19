@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-18T20:44:00+01:00",
+  "date": "2026-12-18",
+  "items": [
+    {
+      "id": "physique-2026-12-18-1",
+      "category": "physique",
+      "title": "Deux trous noirs supermassifs exceptionnellement proches dans l'univers primitif",
+      "summary": "Des astronomes ont repéré, dans une même galaxie de l'univers primitif, deux trous noirs supermassifs actifs séparés d'environ 570 années-lumière. Leur lumière a voyagé 11,8 milliards d'années avant de nous parvenir.",
+      "why_it_matters": "C'est le couple de trous noirs supermassifs en croissance active le plus rapproché jamais confirmé dans l'univers primitif : un laboratoire idéal pour comprendre comment ces monstres grandissent et finissent parfois par fusionner.",
+      "source_name": "Boursorama / Reuters",
+      "source_url": "https://www.boursorama.com/actualite-economique/actualites/des-astronomes-decouvrent-deux-trous-noirs-supermassifs-exceptionnellement-proches-11344951b520696727bbeb01bf672d3c",
+      "tags": [
+        "espace",
+        "trous noirs",
+        "astrophysique"
+      ]
+    },
+    {
+      "id": "maths-2026-12-18-1",
+      "category": "maths",
+      "title": "Une « avalanche » de résultats mathématiques annoncés avec l'aide de l'IA",
+      "summary": "Depuis le début du mois de décembre, des modèles d'IA auraient contribué à résoudre de grandes questions ouvertes en analyse, topologie, géométrie algébrique et théorie des nombres, selon Quanta Magazine. Ces annonces restent à examiner prudemment, résultat par résultat.",
+      "why_it_matters": "Si ces preuves tiennent, la façon de faire des mathématiques change : l'IA ne sert plus seulement à calculer, elle participe à la découverte, avec des preuves formelles vérifiables par machine.",
+      "source_name": "Quanta Magazine",
+      "source_url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+      "tags": [
+        "IA",
+        "preuves",
+        "recherche"
+      ]
+    },
+    {
+      "id": "film-2026-12-18-1",
+      "category": "film",
+      "title": "Avengers : Doomsday et Dune : Troisième partie sortis le même jour",
+      "summary": "Les deux plus grosses sorties du mois sont arrivées en salles en France le mercredi 16 décembre : Avengers : Doomsday côté super-héros, et Dune : Troisième partie côté science-fiction.",
+      "why_it_matters": "Un duel de blockbusters rare, parfait pour comparer deux façons de construire un univers : le comic néon d'un côté, la SF monumentale de l'autre.",
+      "source_name": "Sortir à Paris",
+      "source_url": "https://www.sortiraparis.com/loisirs/cinema/guides/197198-a-mi-decembre-2026-les-sorties-cinema-continuent-en-salles",
+      "tags": [
+        "cinéma",
+        "super-héros",
+        "science-fiction"
+      ]
+    }
+  ]
+}
