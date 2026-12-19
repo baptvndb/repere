@@ -1,0 +1,24 @@
+{
+  "name": "Repère — Ton espace de révision",
+  "short_name": "Repère",
+  "description": "DS, cours, flashcards, bibliothèque PDF, Python et infos quotidiennes physique, maths et film.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8f5ee",
+  "theme_color": "#f8f5ee",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
