@@ -140,3 +140,7 @@ Le site inclut `noindex`, une politique de sécurité du contenu, `Referrer-Poli
 - **Khôlles** : espace classe préparatoire avec planning des oraux, examinateur, salle, programme, note, retour, bibliothèque PDF des planches et simulateur oral chronométré.
 - **Bibliothèque PDF par thèmes** : classement par matière, chapitre, thème libre et type (cours, khôlle, annale, exercices, fiche, correction), avec collections de thèmes cliquables.
 - Une khôlle peut générer une erreur à refaire ou une flashcard ; le programme automatique tient compte des khôlles à venir.
+
+## Synchronisation PC et téléphone
+
+La synchronisation utilise un dépôt GitHub privé séparé, par défaut `baptvndb/repere-data`, et un jeton finement limité à ce seul dépôt avec Contents en lecture/écriture. Le jeton est enregistré uniquement sur chaque appareil. Une fois configurée, Repère envoie automatiquement les modifications quelques secondes après chaque changement et récupère les nouveautés à l’ouverture ou au retour dans l’application. En cas de modifications simultanées sur deux appareils, Repère signale le conflit au lieu d’écraser silencieusement les données. Les fichiers PDF restent locaux à chaque appareil.
