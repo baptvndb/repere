@@ -183,3 +183,42 @@ document.addEventListener('click',e=>{
 const renderBeforeStudy=render;
 render=function(){ensureStudyData();renderBeforeStudy();renderProgramme();renderKholles()};
 ensureStudyData();renderProgramme();renderKholles();renderPdfLibrary();
+
+
+/* Synchronisation automatique PC ↔ téléphone */
+let syncPushTimer=null,syncBusy=false,lastSyncCheck=0;
+function syncConfigured(){const s=syncSettings();return s.auto!==false&&s.repo&&localStorage.getItem('repere-sync-token')}
+async function autoSyncPull(){
+  if(!syncConfigured()||syncBusy||Date.now()-lastSyncCheck<30000)return;
+  lastSyncCheck=Date.now();syncBusy=true;
+  try{
+    const settings=syncSettings();if(!settings.lastSyncAt)return;
+    const path=settings.path.split('/').map(encodeURIComponent).join('/');
+    const response=await fetch(`https://api.github.com/repos/${settings.repo}/contents/${path}`,{headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${localStorage.getItem('repere-sync-token')}`,'X-GitHub-Api-Version':'2022-11-28'}});
+    if(!response.ok)return;
+    const file=await response.json(),payload=JSON.parse(decodeBase64Utf8(file.content));
+    const remoteAt=payload.exported_at||payload.updated_at||'';
+    if(remoteAt&&remoteAt>settings.lastSyncAt){
+      if(data.updatedAt&&data.updatedAt>settings.lastSyncAt){toast('Conflit de synchronisation : choisis Envoyer ou Récupérer dans Réglages.');return}
+      data={...blank(),...payload};ensureCompleteData();ensureStudyData();
+      localStorage.setItem('repere-focus-v1',JSON.stringify(data));
+      settings.lastSyncAt=remoteAt;localStorage.setItem(SYNC_SETTINGS_KEY,JSON.stringify(settings));
+      render();loadNews();updateSyncStatus();toast('Données mises à jour depuis ton autre appareil.');
+    }
+  }catch{}finally{syncBusy=false}
+}
+const saveBeforeAutoSync=save;
+save=function(){
+  data.updatedAt=new Date().toISOString();
+  saveBeforeAutoSync();
+  if(syncConfigured()){
+    clearTimeout(syncPushTimer);
+    syncPushTimer=setTimeout(async()=>{
+      if(syncBusy)return;syncBusy=true;
+      try{await githubSync(true)}finally{syncBusy=false}
+    },4000);
+  }
+};
+window.addEventListener('focus',autoSyncPull);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoSyncPull()});
+setTimeout(autoSyncPull,1500);
