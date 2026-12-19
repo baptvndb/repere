@@ -138,3 +138,113 @@ body.goat-theme .programme-insights p,body.goat-theme .oral-prompt,body.goat-the
 body.goat-theme .pdf-theme-chip{background:#171131;color:#e8e3ff;border-color:#44356f}
 @media(max-width:700px){.programme-session{grid-template-columns:24px 68px 1fr}.programme-source{grid-column:3;justify-self:start}}
 @media print{.sidebar,.mobile-header,.bottom-nav,.programme-controls,.topline button{display:none!important}.main{margin:0;padding:0}.view{display:none!important}#view-programmes{display:block!important}}
+
+/* Correction complète du thème néon : aucun panneau clair résiduel */
+body.goat-theme{color-scheme:dark}
+body.goat-theme .empty-state,
+body.goat-theme .segmented,
+body.goat-theme .filter-chips,
+body.goat-theme .quick-subject,
+body.goat-theme .summary-chip,
+body.goat-theme .review-stage,
+body.goat-theme .flash-card,
+body.goat-theme .generator,
+body.goat-theme .pdf-drop,
+body.goat-theme .pdf-toolbar,
+body.goat-theme .pdf-details,
+body.goat-theme .planner-day,
+body.goat-theme .mastery-widget,
+body.goat-theme .timer-card,
+body.goat-theme .python-streak,
+body.goat-theme .python-stat,
+body.goat-theme .python-themes button,
+body.goat-theme .python-choice,
+body.goat-theme .python-theme-progress,
+body.goat-theme .python-hint p,
+body.goat-theme .python-result,
+body.goat-theme .today-plan-card,
+body.goat-theme .auto-plan-card,
+body.goat-theme .news-teaser,
+body.goat-theme .setting-card,
+body.goat-theme .about-card,
+body.goat-theme .goal-setting,
+body.goat-theme .profile-summary,
+body.goat-theme .sync-card,
+body.goat-theme .install-card,
+body.goat-theme .programme-day,
+body.goat-theme .oral-simulator,
+body.goat-theme .kholle-prep,
+body.goat-theme .error-correction{
+  background:linear-gradient(145deg,#1a1433,#100c22)!important;
+  border-color:#44356f!important;
+  color:#f4f1ff!important;
+  box-shadow:0 0 0 1px #ffffff08,0 16px 42px #0006;
+}
+body.goat-theme .empty-state{border-style:dashed;color:#c9c3e8!important}
+body.goat-theme .empty-state strong{color:#fff!important}
+body.goat-theme .segmented{box-shadow:none}
+body.goat-theme .segmented button,
+body.goat-theme .filter-chips button{color:#c9c3e8!important}
+body.goat-theme .segmented button.active,
+body.goat-theme .filter-chips button.active{
+  background:linear-gradient(90deg,#ff4fd833,#00e5ff22)!important;
+  color:#fff!important;
+  box-shadow:inset 0 0 0 1px #ff4fd866;
+}
+body.goat-theme .nav-item b,
+body.goat-theme .avatar,
+body.goat-theme .round-icon,
+body.goat-theme .news-icon,
+body.goat-theme .date-badge,
+body.goat-theme .priority,
+body.goat-theme .status-chip,
+body.goat-theme .category-chip,
+body.goat-theme .auto-plan-phase,
+body.goat-theme .pdf-item-icon,
+body.goat-theme .error-type,
+body.goat-theme .programme-source,
+body.goat-theme .icon-btn,
+body.goat-theme code{
+  background:#2b1745!important;
+  color:#f4f1ff!important;
+  border-color:#4a3a7d!important;
+}
+body.goat-theme .priority.urgente{background:#4a1535!important;color:#ffb3d9!important}
+body.goat-theme .category-chip.maths{background:#25164d!important;color:#d8ccff!important}
+body.goat-theme .category-chip.film{background:#3d1838!important;color:#ffd1ec!important}
+body.goat-theme .progress-track,
+body.goat-theme .mastery-track,
+body.goat-theme .week-day i{background:#2a214d!important}
+body.goat-theme .progress-track i,
+body.goat-theme .mastery-track i{background:linear-gradient(90deg,#ff4fd8,#00e5ff)!important}
+body.goat-theme .week-day.done i{background:#00e5ff!important;box-shadow:0 0 10px #00e5ff}
+body.goat-theme .pdf-item-actions button,
+body.goat-theme .pdf-bookmarks button,
+body.goat-theme .row-actions button,
+body.goat-theme .subject-card-actions button,
+body.goat-theme .resource-tools button,
+body.goat-theme .planner-add,
+body.goat-theme .add-inline,
+body.goat-theme .text-btn{
+  background:#211842!important;
+  color:#f4f1ff!important;
+  border-color:#4a3a7d!important;
+}
+body.goat-theme .rating-buttons button:nth-child(1){background:#4a1535!important;color:#ffd1ec!important}
+body.goat-theme .rating-buttons button:nth-child(2){background:#4a2b12!important;color:#ffe1b8!important}
+body.goat-theme .rating-buttons button:nth-child(3){background:#12334a!important;color:#bdefff!important}
+body.goat-theme .python-choice:hover,
+body.goat-theme .python-choice.selected,
+body.goat-theme .python-themes button.active{background:#2b1745!important;border-color:#ff4fd8!important;color:#fff!important}
+body.goat-theme .python-choice.right,
+body.goat-theme .python-feedback.correct,
+body.goat-theme .python-result.success{background:#0d352d!important;color:#b8ffe9!important;border-color:#1f7a66!important}
+body.goat-theme .python-choice.wrong,
+body.goat-theme .python-feedback.incorrect,
+body.goat-theme .python-result.failure,
+body.goat-theme .danger-btn{background:#45142c!important;color:#ffd1ec!important;border-color:#8a2a58!important}
+body.goat-theme .news-photo{background:#171131!important}
+body.goat-theme .pdf-viewer iframe{background:#171131!important}
+body.goat-theme .toast{background:#211842!important;color:#fff!important;border:1px solid #ff4fd866;box-shadow:0 0 24px #ff4fd844}
+body.goat-theme ::placeholder{color:#8f87b8!important}
+body.goat-theme select option{background:#151126;color:#f4f1ff}
