@@ -1,4 +1,4 @@
-const CACHE_NAME = 'repere-v6-2026-12-19';
+const CACHE_NAME = 'repere-v7-2026-12-19';
 const APP_SHELL = [
   './',
   './index.html',
