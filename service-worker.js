@@ -1,9 +1,9 @@
-const CACHE_NAME = 'repere-v4-2026-12-19';
+const CACHE_NAME = 'repere-v5-2026-12-19';
 const APP_SHELL = [
   './',
   './index.html',
   './style.css',
-  './app.js',
+  './app.js','./study.js',
   './python-worker.mjs',
   './manifest.webmanifest',
   './icons/icon.svg',
