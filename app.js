@@ -585,23 +585,23 @@ function loadSyncSettings(){
   if($('#sync-site-url'))$('#sync-site-url').value=settings.siteUrl||'';
   if($('#sync-repo'))$('#sync-repo').value=settings.repo||'';
   if($('#sync-path'))$('#sync-path').value=settings.path||'repere-data.json';
-  if($('#sync-token'))$('#sync-token').value=sessionStorage.getItem('repere-sync-token')||'';
+  if($('#sync-token'))$('#sync-token').value=localStorage.getItem('repere-sync-token')||sessionStorage.getItem('repere-sync-token')||'';if($('#sync-auto'))$('#sync-auto').checked=settings.auto!==false;
   updateSyncStatus();
 }
 function saveSyncSettings(){
-  const settings={siteUrl:$('#sync-site-url').value.trim(),repo:$('#sync-repo').value.trim(),path:$('#sync-path').value.trim()||'repere-data.json'};
+  const previous=syncSettings();const settings={...previous,siteUrl:$('#sync-site-url').value.trim(),repo:$('#sync-repo').value.trim(),path:$('#sync-path').value.trim()||'repere-data.json',auto:$('#sync-auto')?.checked!==false};
   localStorage.setItem(SYNC_SETTINGS_KEY,JSON.stringify(settings));
   const token=$('#sync-token').value.trim();
-  if(token)sessionStorage.setItem('repere-sync-token',token);else sessionStorage.removeItem('repere-sync-token');
+  if(token)localStorage.setItem('repere-sync-token',token);else localStorage.removeItem('repere-sync-token');sessionStorage.removeItem('repere-sync-token');
   updateSyncStatus();return settings;
 }
 function updateSyncStatus(){
   const el=$('#sync-status');if(!el)return;
   const settings=syncSettings(),published=location.protocol==='https:'&&!['localhost','127.0.0.1'].includes(location.hostname);
-  el.textContent=published?`Repère est publié sur ${location.origin}. Les infos du jour se chargent depuis cette adresse.`:(settings.siteUrl?`Adresse publiée enregistrée : ${settings.siteUrl}`:'Repère est prêt à être publié en HTTPS. Tes données personnelles restent locales tant que tu n’actives pas une synchronisation.');
+  const configured=settings.repo&&localStorage.getItem('repere-sync-token');el.textContent=configured?`Synchronisation ${settings.auto!==false?'automatique':'manuelle'} active avec ${settings.repo}.${settings.lastSyncAt?' Dernière synchronisation : '+new Date(settings.lastSyncAt).toLocaleString('fr-FR')+'.':''}`:'Connecte ton dépôt GitHub privé pour retrouver les mêmes données sur ton PC et ton téléphone.';
 }
 function syncRequestParts(){
-  const settings=saveSyncSettings(),token=sessionStorage.getItem('repere-sync-token')||'';
+  const settings=saveSyncSettings(),token=localStorage.getItem('repere-sync-token')||'';
   if(!/^[^/\s]+\/[^/\s]+$/.test(settings.repo))throw new Error('Indique un dépôt au format utilisateur/depot.');
   if(!token)throw new Error('Colle un jeton GitHub à accès limité dans le champ prévu.');
   const path=settings.path.split('/').map(encodeURIComponent).join('/');
@@ -616,21 +616,21 @@ async function githubSync(push){
     const current=await fetch(url,{headers});
     if(push){
       let sha;if(current.ok)sha=(await current.json()).sha;else if(current.status!==404)throw new Error(`GitHub a répondu ${current.status}.`);
-      const payload={format:'repere-backup-v1',exported_at:new Date().toISOString(),...data};
+      const now=new Date().toISOString();const payload={format:'repere-backup-v1',exported_at:now,updated_at:data.updatedAt||now,...data};
       const response=await fetch(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({message:`Synchronisation Repère ${today()}`,content:encodeBase64Utf8(JSON.stringify(payload,null,2)),...(sha?{sha}:{})})});
       if(!response.ok)throw new Error(`Envoi refusé par GitHub (${response.status}). Vérifie le dépôt et les droits du jeton.`);
-      toast('Données synchronisées vers ton dépôt privé.');
+      settings.lastSyncAt=now;localStorage.setItem(SYNC_SETTINGS_KEY,JSON.stringify(settings));updateSyncStatus();toast('Données synchronisées vers ton dépôt privé.');return true;
     }else{
       if(!current.ok)throw new Error(`Fichier introuvable ou accès refusé (${current.status}).`);
       const file=await current.json(),payload=JSON.parse(decodeBase64Utf8(file.content));
       if(!Array.isArray(payload.ds)||!Array.isArray(payload.subjects)||!Array.isArray(payload.cards))throw new Error('Le fichier distant ne ressemble pas à une sauvegarde Repère.');
       if(!confirm('Remplacer les données de ce navigateur par celles du dépôt GitHub ?'))return;
-      data={...blank(),...payload};ensureCompleteData();save();loadNews();toast('Données récupérées depuis ton dépôt privé.');
+      data={...blank(),...payload};ensureCompleteData();localStorage.setItem('repere-focus-v1',JSON.stringify(data));settings.lastSyncAt=payload.exported_at||new Date().toISOString();localStorage.setItem(SYNC_SETTINGS_KEY,JSON.stringify(settings));render();loadNews();updateSyncStatus();toast('Données récupérées depuis ton dépôt privé.');return true;
     }
-  }catch(error){toast(error.message||'Synchronisation impossible.')}
+  }catch(error){toast(error.message||'Synchronisation impossible.');return false}
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('#sync-save-settings')){saveSyncSettings();toast('Réglages de synchronisation enregistrés. Le jeton reste dans cette session.');return}
+  if(e.target.closest('#sync-save-settings')){saveSyncSettings();toast('Réglages enregistrés sur cet appareil.');return}
   if(e.target.closest('#sync-push')){githubSync(true);return}
   if(e.target.closest('#sync-pull')){githubSync(false);return}
 });
