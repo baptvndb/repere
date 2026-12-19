@@ -298,7 +298,7 @@ async function storePdfFiles(files){
     const subject=$('#pdf-import-subject').value.trim(),chapter=$('#pdf-import-chapter').value.trim(),dsId=$('#pdf-import-ds').value;
     let firstId=null;
     for(const file of list){
-      const record={id:uid(),name:file.name,size:file.size,type:file.type||'application/pdf',blob:file,subject,chapter,dsId,notes:'',bookmarks:[],lastPage:1,addedAt:new Date().toISOString(),lastOpenedAt:new Date().toISOString()};
+      const record={id:uid(),name:file.name,size:file.size,type:file.type||'application/pdf',blob:file,subject,chapter,theme:$('#pdf-import-theme')?.value.trim()||'',kind:$('#pdf-import-type')?.value||'Cours',dsId,notes:'',bookmarks:[],lastPage:1,addedAt:new Date().toISOString(),lastOpenedAt:new Date().toISOString()};
       await pdfPut(record);firstId=firstId||record.id;
     }
     toast(`${list.length} PDF enregistré(s) dans ta bibliothèque.`);
@@ -835,3 +835,4 @@ ensureProfile();applyProfile();
 if(!data.profile?.onboardedAt&&!data.profile?.skippedAt)openOnboarding();
 
 document.addEventListener('error',e=>{if(e.target.matches?.('.news-photo img'))e.target.closest('figure')?.remove()},true);
+
