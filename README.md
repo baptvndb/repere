@@ -133,3 +133,10 @@ Au premier lancement, Repère propose un court questionnaire : prénom, surnom, 
 Le profil est stocké uniquement dans le navigateur de chaque personne. Il n’y a ni compte, ni analytics, ni envoi du profil vers un serveur. Chaque ami qui ouvre le site publié obtient donc son propre espace, séparé de celui des autres. La synchronisation GitHub reste facultative et doit utiliser un dépôt privé personnel.
 
 Le site inclut `noindex`, une politique de sécurité du contenu, `Referrer-Policy: no-referrer` et des en-têtes de sécurité pour Vercel/Cloudflare/Netlify. Ces protections réduisent les risques, mais l’adresse publiée reste accessible à toute personne qui la connaît : seules l’interface et les infos quotidiennes sont publiques, pas les données personnelles locales.
+
+## Programmes, khôlles et thèmes PDF
+
+- **Programmes** : génération automatique sur 7, 14 ou 28 jours à partir des DS, cours et niveaux de maîtrise, flashcards dues, erreurs à refaire, khôlles et emploi du temps du profil. Export calendrier `.ics` et impression.
+- **Khôlles** : espace classe préparatoire avec planning des oraux, examinateur, salle, programme, note, retour, bibliothèque PDF des planches et simulateur oral chronométré.
+- **Bibliothèque PDF par thèmes** : classement par matière, chapitre, thème libre et type (cours, khôlle, annale, exercices, fiche, correction), avec collections de thèmes cliquables.
+- Une khôlle peut générer une erreur à refaire ou une flashcard ; le programme automatique tient compte des khôlles à venir.
