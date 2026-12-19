@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-19T12:02:49+01:00",
+  "date": "2026-12-19",
+  "items": [
+    {
+      "id": "physique-2026-12-19-1",
+      "category": "physique",
+      "title": "Des impulsions de protons ultrarapides révèlent le comportement des électrons dans l’eau",
+      "summary": "Le 18 décembre, Phys.org a rapporté des mesures publiées dans Nature Communications : avec des impulsions de protons de quelques picosecondes, des chercheurs ont observé directement les premiers instants suivant l’irradiation de l’eau. À très haut débit de dose, la stabilisation des électrons hydratés peut être retardée jusqu’à 173 picosecondes et leur rendement diminue nettement.",
+      "why_it_matters": "L’eau compose une grande partie des tissus biologiques : comprendre cette chimie ultrarapide peut éclairer les mécanismes encore mal connus de la radiothérapie FLASH. L’étude ne démontre toutefois ni un effet dans les cellules ni un bénéfice clinique.",
+      "image_url": "https://galligroup.uchicago.edu/images/research/17_11_NatCom_Art_JPG.jpg",
+      "image_alt": "Illustration d’une éclaboussure d’eau et de sphères lumineuses sous la surface, évoquant la dynamique des électrons dans l’eau",
+      "image_credit": "Illustration : The Galli Group, University of Chicago",
+      "source_name": "Phys.org / Nature Communications",
+      "source_url": "https://phys.org/news/2026-12-ultrashort-proton-pulses-reveal-electrons.html",
+      "tags": [
+        "protons",
+        "électrons hydratés",
+        "radiothérapie FLASH"
+      ]
+    },
+    {
+      "id": "physique-2026-12-19-2",
+      "category": "physique",
+      "title": "Supraconductivité vers −3 °C : record de température, mais sous pression extrême",
+      "summary": "Le 16 décembre, trois équipes ont publié dans Nature des mesures de supraconductivité autour de 270 K (environ −3 °C) dans un composé de lanthane, de scandium et d'hydrogène. Le matériau n'existe toutefois que comprimé entre deux diamants, à plus de 2 millions d'atmosphères.",
+      "why_it_matters": "C'est un record de température reproduit par plusieurs laboratoires, après des annonces passées très controversées. Mais ce n'est pas encore un supraconducteur utilisable : le défi reste d'obtenir cet effet à pression ambiante.",
+      "image_url": "https://scx2.b-cdn.net/gfx/news/hires/2022/scientists-clarify-how.jpg",
+      "image_alt": "Illustration scientifique d’un réseau cristallin d’hydrure de lanthane et d’électrons appariés",
+      "image_credit": "Illustration : Phys.org",
+      "source_name": "Liberta / Nature",
+      "source_url": "https://liberta.press/2026/12/17/supraconducteur-temperature-ambiante-record/",
+      "tags": [
+        "supraconductivité",
+        "matériaux",
+        "pression"
+      ]
+    },
+    {
+      "id": "maths-2026-12-19-1",
+      "category": "maths",
+      "title": "Conjecture de Valiant : une preuve proposée par l’IA, encore en cours de vérification",
+      "summary": "Dans un article du 18 décembre, Phys.org revient sur une preuve de 70 pages produite par Claude, suivie de résultats similaires d’OpenAI, affirmant que VP ≠ VNP. Leslie Valiant, qui avait posé le problème en 1979, réagit positivement, mais les mathématiciens humains vérifient encore la démonstration.",
+      "why_it_matters": "VP ≠ VNP est un cousin algébrique du célèbre problème P ≠ NP, qui reste ouvert. Si la preuve est confirmée, un problème de complexité vieux de 47 ans tomberait — mais à ce stade, il s’agit d’une annonce non encore validée par la communauté.",
+      "image_url": "https://openaimaster.ai/wp-content/uploads/2026/11/vp-vnp-proof-hero-16x9-1.jpg",
+      "image_alt": "Illustration avec l’inégalité VP différent de VNP sur un fond de formules mathématiques",
+      "image_credit": "Illustration : OpenAI Master",
+      "source_name": "Phys.org",
+      "source_url": "https://phys.org/news/2026-12-ai-proof-valiant-year-conjecture.html",
+      "tags": [
+        "complexité",
+        "VP ≠ VNP",
+        "IA"
+      ]
+    },
+    {
+      "id": "maths-2026-12-19-2",
+      "category": "maths",
+      "title": "Problème de Brocard : deux preuves annoncées pour n! + 1 = m²",
+      "summary": "Les 15 et 16 décembre, deux preuves complètes et indépendantes, vérifiées en Lean, ont été rendues publiques pour le problème de Brocard, posé en 1876. Elles concluent que n! + 1 est un carré seulement pour n = 4, 5 et 7. Aucune relecture humaine indépendante n'est encore identifiée.",
+      "why_it_matters": "Une équation qui tient en une ligne, ouverte depuis 150 ans, serait enfin réglée — avec des preuves formelles vérifiables par machine, mais qui attendent encore le contrôle des spécialistes.",
+      "image_url": "https://matematicas.cl/wp-content/uploads/2026/02/ramanujan-1024x765.png",
+      "image_alt": "Illustration d’un mathématicien devant un tableau présentant l’équation de Brocard n factorielle plus un égale m au carré",
+      "image_credit": "Illustration : Red de Matemáticas",
+      "source_name": "Progresser en maths",
+      "source_url": "https://progresser-en-maths.com/probleme-de-brocard/",
+      "tags": [
+        "théorie des nombres",
+        "Lean",
+        "preuves"
+      ]
+    },
+    {
+      "id": "film-2026-12-19-1",
+      "category": "film",
+      "title": "Les Arcs 2026 : la Flèche de Cristal pour Brace Your Heart",
+      "summary": "Lors de la cérémonie de clôture du 18 décembre, le festival Les Arcs, en Savoie, a décerné sa Flèche de Cristal à Brace Your Heart, troisième long métrage de la réalisatrice suédoise Amanda Kernell. Le Grand Prix du Jury est revenu à Viva d’Aina Clotet, attendu dans les salles françaises le 10 février 2027.",
+      "why_it_matters": "Après les blockbusters du 16 décembre, place au cinéma européen indépendant : le palmarès des Arcs signale des films à surveiller avant leur sortie en France, dont Viva dès février.",
+      "image_url": "https://www.tiff.no/img/BraceYourHeart_2000x1200_summer-still_Photo-credit-Sophia-Olsson.jpg",
+      "image_alt": "Image du film Brace Your Heart montrant deux jeunes personnages assis dans l’herbe près d’une clôture",
+      "image_credit": "Photo : Sophia Olsson",
+      "source_name": "CineAlliance",
+      "source_url": "https://www.cinealliance.fr/198517-les-arcs-film-festival-2026-palmares-brace-your-heart-fleche-de-cristal.html",
+      "tags": [
+        "festival",
+        "Les Arcs",
+        "cinéma européen"
+      ]
+    },
+    {
+      "id": "film-2026-12-19-2",
+      "category": "film",
+      "title": "Box-office France : Avengers : Doomsday remporte la première manche face à Dune 3",
+      "summary": "Pour leur premier jour en salles en France, le mercredi 16 décembre, Avengers : Doomsday a réuni 567 029 entrées, contre 225 874 pour Dune : Troisième partie, avant-premières comprises. Chiffres provisoires CBO Box-office relayés par AlloCiné.",
+      "why_it_matters": "Le duel de blockbusters tourne pour l'instant à l'avantage du comic néon : Doomsday réalise environ 2,5 fois le démarrage de Dune 3, avant même le premier week-end complet.",
+      "image_url": "https://thegeek.site/wp-content/uploads/sites/3/2026/08/theGeek-Dune-3-Dr-Doom.jpg",
+      "image_alt": "Montage opposant l’univers désertique de Dune à Doctor Doom dans Avengers Doomsday",
+      "image_credit": "Image : theGeek.site",
+      "source_name": "Orange / AlloCiné (CBO Box-office)",
+      "source_url": "https://divertissements.orange.fr/cinema-series/toutes-les-actus-cinema/avengers-doomsday-et-dune-3-au-box-office-france-lequel-des-deux-blockbusters-decroche-la-premiere-place-CNT000002uhI4H.html",
+      "tags": [
+        "box-office",
+        "super-héros",
+        "science-fiction"
+      ]
+    }
+  ]
+}
